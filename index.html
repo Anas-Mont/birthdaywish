@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy 17th Birthday Eshal! 🎉</title>
+    <link rel="stylesheet" href="birthday-styles.css">
+    <link rel="icon" href="birthday.png" type="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Password Protection Screen -->
+    <div class="password-screen" id="passwordScreen">
+        <div class="password-container">
+            <div class="lock-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h2>Welcome to Eshal's Birthday Surprise! 🎂</h2>
+            <p class="password-hint">Hint: Anas ka favorite color ^^</p>
+            <div class="password-input-container">
+                <input type="password" id="passwordInput" placeholder="Enter password..." autocomplete="off">
+                <button id="unlockBtn">
+                    <i class="fas fa-unlock"></i>
+                </button>
+            </div>
+            <p class="password-error" id="passwordError"></p>
+        </div>
+    </div>
+    <!-- Confetti Animation -->
+    <div class="confetti-container" id="confettiContainer"></div>
+    
+    <!-- Floating Hearts -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Main Container -->
+    <div class="main-container" id="mainContainer" style="display: none;">
+        <!-- Header Section -->
+        <header class="birthday-header">
+            <div class="music-controls">
+                <button class="music-toggle-btn" id="musicToggleBtn">
+                    <i class="fas fa-volume-up" id="musicIcon"></i>
+                    <span id="musicText">Music ON</span>
+                </button>
+            </div>
+            <div class="header-content">
+                <h1 class="birthday-title">
+                    <span class="title-main">Happy Birthday</span>
+                    <span class="title-name">Eshal!</span>
+                    <span class="title-age">17</span>
+                </h1>
+                <p class="birthday-subtitle">October 12, 2009 - October 12, 2026</p>
+                <div class="birthday-message">
+                    <p>Wishing you the most amazing 17th birthday filled with joy, laughter, and wonderful memories!</p>
+                    <p class="from-anas">With love from Anas 💕</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Special Message Section -->
+        <section class="special-message-section">
+            <div class="special-message-container">
+                <h2 class="section-title">A Special Message for You 💌</h2>
+                <div class="message-card">
+                    <div class="message-content">
+                        <h3>Dear Eshal,</h3>
+                        <p>On this incredible day as you turn 17, I wanted to create something special just for you! You bring so much joy and laughter to our family, and I'm grateful to have such an amazing cousin.</p>
+                        <p>May this new year of your life be filled with endless adventures, beautiful memories, and all the happiness your heart can hold. You deserve nothing but the absolute best!</p>
+                        <p>Happy Birthday, and here's to making 17 the most wonderful year yet! 🌟</p>
+                        <div class="message-signature">
+                            <p>With lots of love and birthday wishes,</p>
+                            <p class="signature">Your cousin Anas ❤️</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Virtual Birthday Cake Section -->
+        <!-- Virtual Birthday Cake Section -->
+<section class="cake-section">
+    <div class="cake-container">
+        <h2 class="section-title">Make a Wish! 🎂</h2>
+        <div class="cake-wrapper">
+            <div class="cake" id="birthdayCake">
+                <div class="plate"></div>
+                <div class="layer layer-bottom"></div>
+                <div class="layer layer-middle"></div>
+                <div class="layer layer-top"></div>
+                <div class="icing"></div>
+                <div class="drip drip1"></div>
+                <div class="drip drip2"></div>
+                <div class="drip drip3"></div>
+                
+                <!-- Fixed Candle Structure -->
+                <div class="candles-container">
+                    <div class="candle">
+                        <div class="candle-body"></div>
+                        <div class="flame" data-flame="1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="blow-candles-btn" id="blowCandlesBtn">
+            <i class="fas fa-wind"></i>
+            Blow Out Candle
+        </button>
+        <div class="wish-message" id="wishMessage" style="display: none;">
+            <div class="wish-animation">
+                <div class="wish-sparkles">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>🎉 Your wish came true! 🎉</h3>
+                <p>May all your dreams come true this year!</p>
+                <div class="wish-confetti"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <!-- Interactive Questions Section -->
+        <section class="questions-section">
+            <div class="questions-container">
+                <h2 class="section-title">Fun Birthday Questions! 🎈</h2>
+                <div class="question-card" id="questionCard">
+                    <div class="question-content">
+                        <h3 id="questionText">What's your favorite birthday memory?</h3>
+                        <div class="answer-options" id="answerOptions">
+                            <button class="option-btn" data-answer="1">A surprise party!</button>
+                            <button class="option-btn" data-answer="2">Getting my first pet!</button>
+                            <button class="option-btn" data-answer="3">Family dinner together!</button>
+                            <button class="option-btn" data-answer="4">All of the above!</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-progress">
+                    <span id="questionNumber">1</span> / <span id="totalQuestions">5</span>
+                </div>
+                <button class="next-question-btn" id="nextQuestionBtn" style="display: none;">
+                    Next Question <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Birthday Stats & Countdown Section -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <h2 class="section-title">Eshal's Birthday Stats! 📊</h2>
+                <div class="stats-grid">
+                    <div class="stat-card" id="ageCard">
+                        <div class="stat-icon">🎂</div>
+                        <h3>Age</h3>
+                        <div class="stat-number" id="ageNumber">17</div>
+                        <p class="stat-description">Years of Amazing Life!</p>
+                    </div>
+                    <div class="stat-card" id="daysCard">
+                        <div class="stat-icon">📅</div>
+                        <h3>Days Alive</h3>
+                        <div class="stat-number" id="daysNumber">6,205</div>
+                        <p class="stat-description">Incredible Days!</p>
+                    </div>
+                    <div class="stat-card" id="hoursCard">
+                        <div class="stat-icon">⏰</div>
+                        <h3>Hours Lived</h3>
+                        <div class="stat-number" id="hoursNumber">148,920</div>
+                        <p class="stat-description">Precious Hours!</p>
+                    </div>
+                    <div class="stat-card" id="nextBirthdayCard">
+                        <div class="stat-icon">🎉</div>
+                        <h3>Next Birthday</h3>
+                        <div class="stat-number" id="nextBirthdayNumber">365</div>
+                        <p class="stat-description">Days Until 18!</p>
+                    </div>
+                </div>
+                <div class="countdown-container">
+                    <h3>Time Until Next Birthday! ⏰</h3>
+                    <div class="countdown-display" id="countdownDisplay">
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="daysLeft">365</span>
+                            <span class="countdown-label">Days</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="hoursLeft">00</span>
+                            <span class="countdown-label">Hours</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="minutesLeft">00</span>
+                            <span class="countdown-label">Minutes</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="secondsLeft">00</span>
+                            <span class="countdown-label">Seconds</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Birthday Memories Section -->
+        <section class="memories-section">
+            <div class="memories-container">
+                <h2 class="section-title">Birthday Memories & Fun Facts! 🎊</h2>
+                <div class="memories-grid">
+                    <div class="memory-card" data-memory="1">
+                        <div class="memory-icon">🎂</div>
+                        <h3>Sweet 17!</h3>
+                        <p class="memory-text">You're turning 17 today! That's 6,205 days of amazing memories!</p>
+                    </div>
+                    <div class="memory-card" data-memory="2">
+                        <div class="memory-icon">🌟</div>
+                        <h3>Star Sign</h3>
+                        <p class="memory-text">Born on October 12th, you're a beautiful Libra! Balanced and charming!</p>
+                    </div>
+                    <div class="memory-card" data-memory="3">
+                        <div class="memory-icon">🎈</div>
+                        <h3>Fun Fact</h3>
+                        <p class="memory-text">You share your birthday with some amazing people! You're special!</p>
+                    </div>
+                    <div class="memory-card" data-memory="4">
+                        <div class="memory-icon">🎁</div>
+                        <h3>Birthday Wish</h3>
+                        <p class="memory-text">May all your dreams come true this year, Eshal!</p>
+                    </div>
+                    <div class="memory-card" data-memory="5">
+                        <div class="memory-icon">💖</div>
+                        <h3>Family Love</h3>
+                        <p class="memory-text">Your family loves you more than words can express!</p>
+                    </div>
+                    <div class="memory-card" data-memory="6">
+                        <div class="memory-icon">🎉</div>
+                        <h3>Celebration</h3>
+                        <p class="memory-text">Today we celebrate the amazing person you've become!</p>
+                    </div>
+                </div>
+                <div class="memory-message" id="memoryMessage" style="display: none;">
+                    <div class="memory-animation">
+                        <h3 id="memoryTitle"></h3>
+                        <p id="memoryDescription"></p>
+                        <div class="memory-sparkles">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-heart"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="birthday-footer">
+            <div class="footer-content">
+                <p>Made with 💕 by Anas for Eshal's 17th Birthday</p>
+                <p>October 12, 2026</p>
+                <div class="social-links">
+                    <button class="social-btn" onclick="shareBirthday()">
+                        <i class="fas fa-share"></i> Share
+                    </button>
+                    <button class="social-btn" onclick="playMusic()">
+                        <i class="fas fa-music"></i> Music
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="birthday-script.js"></script>
+</body>
+</html>
