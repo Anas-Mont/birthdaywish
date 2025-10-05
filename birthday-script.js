@@ -258,7 +258,7 @@ function initQuestions() {
     const questions = [
         {
             question: "What's your favorite birthday memory?",
-            options: ["A surprise party!", "Getting my first pet!", "Family dinner together!", "All of the above!"],
+            options: ["A surprise party!", "Getting my first pet!", "Family dinner together!", "All of the them!"],
             correct: 3
         },
         {
@@ -278,7 +278,7 @@ function initQuestions() {
         },
         {
             question: "What's your birthday wish for this year?",
-            options: ["Good health", "New adventures", "Success in studies", "All of the above!"],
+            options: ["Good health", "New adventures", "Success in studies", "All of the them!"],
             correct: 3
         }
     ];
